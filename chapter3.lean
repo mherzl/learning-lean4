@@ -3,7 +3,10 @@
 variable (p q r : Prop)
 
 -- commutativity of ∧ and ∨
-example : p ∧ q ↔ q ∧ p := sorry
+example : p ∧ q ↔ q ∧ p := Iff.intro
+  (fun (hpq : p /\ q) => And.intro (And.right hpq) (And.left hpq))
+  (fun (hqp : q /\ p) => And.intro (And.right hqp) (And.left hqp))
+
 example : p ∨ q ↔ q ∨ p := sorry
 
 -- associativity of ∧ and ∨
