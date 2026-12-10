@@ -7,7 +7,15 @@ example : p ∧ q ↔ q ∧ p := Iff.intro
   (fun (hpq : p /\ q) => And.intro (And.right hpq) (And.left hpq))
   (fun (hqp : q /\ p) => And.intro (And.right hqp) (And.left hqp))
 
-example : p ∨ q ↔ q ∨ p := sorry
+example : p ∨ q ↔ q ∨ p := Iff.intro
+  (fun (hpq : p ∨ q) => Or.elim hpq
+    (fun (hp:p) => Or.intro_right q hp)
+    (fun (hq:q) => Or.intro_left p hq)
+  )
+  (fun (hqp : q ∨ p) => Or.elim hqp
+    (fun (hq:q) => Or.intro_right p hq)
+    (fun (hp:p) => Or.intro_left q hp)
+  )
 
 -- associativity of ∧ and ∨
 example : (p ∧ q) ∧ r ↔ p ∧ (q ∧ r) := sorry
