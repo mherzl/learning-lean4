@@ -18,7 +18,16 @@ example : p ∨ q ↔ q ∨ p := Iff.intro
   )
 
 -- associativity of ∧ and ∨
-example : (p ∧ q) ∧ r ↔ p ∧ (q ∧ r) := sorry
+example : (p ∧ q) ∧ r ↔ p ∧ (q ∧ r) := Iff.intro
+  ( fun (hpqr : (p ∧ q) ∧ r) => 
+    And.intro (hpqr.left.left) (And.intro hpqr.left.right hpqr.right)
+  )
+  ( fun (hpqr : p ∧ (q ∧ r)) => 
+    And.intro (And.intro (hpqr.left) (hpqr.right.left)) (hpqr.right.right)
+  )
+
+
+
 example : (p ∨ q) ∨ r ↔ p ∨ (q ∨ r) := sorry
 
 -- distributivity
