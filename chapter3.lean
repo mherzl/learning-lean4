@@ -91,14 +91,28 @@ example : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r) := Iff.intro
     hpqpr
   )
 
+-- other properties
+
+example : (p → (q → r)) ↔ (p ∧ q → r) := Iff.intro
+  (λ (hpqr : p → (q → r)) =>
+    (λ (hpq : p ∧ q) => And.elim
+      (λ (hp : p) (hq : q) => hpqr hp hq
+      ) hpq
+    )
+  )
+  (λ (hpqr : p ∧ q → r) =>
+    (λ (hp : p) =>
+      (λ (hq : q) => hpqr (And.intro hp hq)
+      )
+    )
+  )
+
 #check Or.elim
 #check Or.intro_right
 #check Or.intro_left
 #check And.elim
 #check And.intro
 
--- other properties
-example : (p → (q → r)) ↔ (p ∧ q → r) := sorry
 example : ((p ∨ q) → r) ↔ (p → r) ∧ (q → r) := sorry
 example : ¬(p ∨ q) ↔ ¬p ∧ ¬q := sorry
 example : ¬p ∨ ¬q → ¬(p ∧ q) := sorry
