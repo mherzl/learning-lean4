@@ -47,12 +47,6 @@ example : (p ∨ q) ∨ r ↔ p ∨ (q ∨ r) := Iff.intro
 
 -- distributivity
 
-#check Or.elim
-#check Or.intro_right
-#check Or.intro_left
-#check And.elim
-#check And.intro
-
 example : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := Iff.intro
   (fun (hpqr:p ∧ (q ∨ r)) => And.elim
     (fun (hp:p) (hqr:q∨r) => Or.elim hqr
@@ -72,7 +66,36 @@ example : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := Iff.intro
     )
   )
 
-example : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r) := sorry
+example : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r) := Iff.intro
+  (λ (hpqr : p ∨ (q ∧ r) ) => Or.elim hpqr
+    (λ (hp : p) => And.intro
+      (Or.intro_left q hp)
+      (Or.intro_left r hp)
+    )
+    (λ (hqr : q ∧ r) => And.elim 
+      (λ (hq : q) (hr : r) => And.intro
+        (Or.intro_right p hq)
+        (Or.intro_right p hr)
+      )
+      hqr
+    )
+  )
+  (λ (hpqpr : (p ∨ q) ∧ (p ∨ r) ) => And.elim
+    (λ (hpq : p ∨ q) (hpr : p ∨ r) => Or.elim hpq
+      (λ (hp : p) => Or.intro_left (q ∧ r) hp)
+      (λ (hq : q) => Or.elim hpr
+        (λ (hp : p) => Or.intro_left (q ∧ r) hp)
+        (λ (hr : r) => Or.intro_right p (And.intro hq hr))
+      )
+    )
+    hpqpr
+  )
+
+#check Or.elim
+#check Or.intro_right
+#check Or.intro_left
+#check And.elim
+#check And.intro
 
 -- other properties
 example : (p → (q → r)) ↔ (p ∧ q → r) := sorry
