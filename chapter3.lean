@@ -107,13 +107,32 @@ example : (p → (q → r)) ↔ (p ∧ q → r) := Iff.intro
     )
   )
 
+example : ((p ∨ q) → r) ↔ (p → r) ∧ (q → r) := Iff.intro
+  (λ (hpqr : (p ∨ q) → r) => And.intro
+    (λ (hp : p) => hpqr (Or.intro_left q hp))
+    (λ (hq : q) => hpqr (Or.intro_right p hq))
+  )
+  (λ (hprqr : (p → r) ∧ (q → r)) =>
+    (λ (hpq : p ∨ q) => Or.elim hpq
+      (λ (hp : p) => And.elim
+        (λ (hpr : p → r) _ => hpr hp
+        ) hprqr
+      )
+      (λ (hq : q) => And.elim
+        (λ _ (hqr : q → r) => hqr hq
+        ) hprqr
+      )
+    )
+  )
+
 #check Or.elim
 #check Or.intro_right
 #check Or.intro_left
 #check And.elim
 #check And.intro
+#check Iff.elim
+#check Iff.intro
 
-example : ((p ∨ q) → r) ↔ (p → r) ∧ (q → r) := sorry
 example : ¬(p ∨ q) ↔ ¬p ∧ ¬q := sorry
 example : ¬p ∨ ¬q → ¬(p ∧ q) := sorry
 example : ¬(p ∧ ¬p) := sorry
