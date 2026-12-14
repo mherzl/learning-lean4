@@ -139,6 +139,14 @@ example : ¬(p ∨ q) ↔ ¬p ∧ ¬q := Iff.intro
     )
   )
 
+example : ¬p ∨ ¬q → ¬(p ∧ q) :=
+  (λ (hnpnq : ¬p ∨ ¬q) =>
+    (λ (hpq : p ∧ q) => Or.elim hnpnq
+      (λ (hnp : ¬p) => And.elim (λ (hp : p) _ => hnp hp) hpq)
+      (λ (hnq : ¬q) => And.elim (λ _ (hq : q) => hnq hq) hpq)
+    )
+  )
+
 #check Or.elim
 #check Or.intro_right
 #check Or.intro_left
@@ -147,7 +155,6 @@ example : ¬(p ∨ q) ↔ ¬p ∧ ¬q := Iff.intro
 #check Iff.elim
 #check Iff.intro
 
-example : ¬p ∨ ¬q → ¬(p ∧ q) := sorry
 example : ¬(p ∧ ¬p) := sorry
 example : p ∧ ¬q → ¬(p → q) := sorry
 example : ¬p → (p → q) := sorry
