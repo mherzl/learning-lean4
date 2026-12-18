@@ -187,14 +187,12 @@ example : p ∧ False ↔ False := Iff.intro
   (λ (hf : False) => False.elim hf
   )
 
-#check Or.elim
-#check Or.intro_right
-#check Or.intro_left
-#check And.elim
-#check And.intro
-#check Iff.elim
-#check Iff.intro
-#check absurd
+example : (p → q) → (¬q → ¬p) :=
+  (λ (hpq : p → q) =>
+    (λ (hnq : ¬q) =>
+      (λ (hp : p) => hnq (hpq hp)
+      )
+    )
+  )
 
-example : (p → q) → (¬q → ¬p) := sorry
 
