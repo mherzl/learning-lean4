@@ -174,9 +174,17 @@ example : (¬p ∨ q) → (p → q) :=
 example : p ∨ False ↔ p := Iff.intro
   (λ (hpf : p ∨ False) => Or.elim hpf
     (λ (hp : p) => hp)
-    (λ (f : False) => False.elim f)
+    (λ (hf : False) => False.elim hf)
   )
   (λ (hp : p) => Or.intro_left False hp
+  )
+
+example : p ∧ False ↔ False := Iff.intro
+  (λ (hpf : p ∧ False) => And.elim
+    (λ (_ : p) (hf : False) => hf
+    ) hpf
+  )
+  (λ (hf : False) => False.elim hf
   )
 
 #check Or.elim
@@ -188,6 +196,5 @@ example : p ∨ False ↔ p := Iff.intro
 #check Iff.intro
 #check absurd
 
-example : p ∧ False ↔ False := sorry
 example : (p → q) → (¬q → ¬p) := sorry
 
