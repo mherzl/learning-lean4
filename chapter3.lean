@@ -165,6 +165,11 @@ example : ¬p → (p → q) :=
   (λ (hnp : ¬p) (hp : p) => absurd hp hnp
   )
 
+example : (¬p ∨ q) → (p → q) :=
+  (λ (hnpq : ¬p ∨ q) => Or.elim hnpq
+    (λ (hnp : ¬p) => (λ (hp : p) => absurd hp hnp))
+    (λ (hq : q) => (λ (_ : p) => hq))
+  )
 
 #check Or.elim
 #check Or.intro_right
@@ -175,8 +180,6 @@ example : ¬p → (p → q) :=
 #check Iff.intro
 #check absurd
 
-
-example : (¬p ∨ q) → (p → q) := sorry
 example : p ∨ False ↔ p := sorry
 example : p ∧ False ↔ False := sorry
 example : (p → q) → (¬q → ¬p) := sorry
