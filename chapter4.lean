@@ -31,9 +31,29 @@ example : (∃ x, p x ∧ r) ↔ (∃ x, p x) ∧ r := Iff.intro
     ) hxpxr
   )
 
-#check And.intro
+example : (∃ x, p x ∨ q x) ↔ (∃ x, p x) ∨ (∃ x, q x) := Iff.intro
+  (λ (hxpxqx : ∃ x, p x ∨ q x) => Exists.elim hxpxqx
+    (λ hx hpxqx => Or.elim hpxqx
+      (λ hpx => Or.intro_left (∃ x, q x) (Exists.intro hx hpx)
+      )
+      (λ hqx => Or.intro_right (∃ x, p x) (Exists.intro hx hqx)
+      )
+    )
+  )
+  (λ (hxpxxqx : (∃ x, p x) ∨ (∃ x, q x)) => Or.elim hxpxxqx
+    (λ (hxpx : ∃ x, p x) => Exists.elim hxpx
+      (λ hx hpx => 
+        Exists.intro hx (Or.intro_left (q hx) hpx)
+      )
+    )
+    (λ (hxqx : ∃ x, q x) => Exists.elim hxqx
+      (λ hx hqx =>
+        Exists.intro hx (Or.intro_right (p hx) hqx)
+      )
+    )
+  )
 
-example : (∃ x, p x ∨ q x) ↔ (∃ x, p x) ∨ (∃ x, q x) := sorry
+#check Exists.intro
 
 example : (∀ x, p x) ↔ ¬ (∃ x, ¬ p x) := sorry
 example : (∃ x, p x) ↔ ¬ (∀ x, ¬ p x) := sorry
