@@ -11,10 +11,12 @@ example : (∃ x : α, r) → r :=
     )
   )
 
-#check Exists.elim
+example (a : α) : r → (∃ x : α, r) :=
+  (λ (hr : r) => Exists.intro a hr
+  )
 
 
-example (a : α) : r → (∃ x : α, r) := sorry
+
 example : (∃ x, p x ∧ r) ↔ (∃ x, p x) ∧ r := sorry
 example : (∃ x, p x ∨ q x) ↔ (∃ x, p x) ∨ (∃ x, q x) := sorry
 
