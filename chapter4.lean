@@ -93,6 +93,7 @@ example : (¬ ∃ x, p x) ↔ (∀ x, ¬ p x) := Iff.intro
     )
   )
 
+# check
 example : (¬ ∀ x, p x) ↔ (∃ x, ¬ p x) := Iff.intro
   (λ h1 : ¬ ∀ x, p x => byContradiction
     (λ h2 : ¬ ∃ x, ¬ p x =>
@@ -109,10 +110,20 @@ example : (¬ ∀ x, p x) ↔ (∃ x, ¬ p x) := Iff.intro
     )
   )
 
+example : (∀ x, p x → r) ↔ (∃ x, p x) → r := Iff.intro
+  (λ (h1 : ∀ x, p x → r) =>
+    (λ (h2 : ∃ x, p x) => h2.elim h1
+    )
+  )
+  (λ (hxpxr : (∃ x, p x) → r) =>
+    (λ hx (hpx : p hx) =>
+      hxpxr (Exists.intro hx hpx)
+    )
+  )
+
 #check Exists.elim
 #check byContradiction
 
-example : (∀ x, p x → r) ↔ (∃ x, p x) → r := sorry
 example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r := sorry
 example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) := sorry
 
