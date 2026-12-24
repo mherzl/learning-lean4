@@ -146,8 +146,19 @@ example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r := Iff.intro
     )
   )
 
-#check Exists.elim
-#check byContradiction
-
-example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) := sorry
+example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) := Iff.intro
+  (λ h1 : ∃ x, r → p x => Exists.elim h1
+    (λ hx hrpx => (λ hr => Exists.intro hx (hrpx hr))
+    )
+  )
+  (λ h1 : r → ∃ x, p x => byCases
+    (λ hr : r =>
+      have ⟨ hx, hpx ⟩ : ∃ x, p x := h1 hr
+      Exists.intro hx (λ _ => hpx)
+    )
+    (λ hnr : ¬ r => Exists.intro a
+      (λ hr : r => absurd hr hnr
+      )
+    )
+  )
 
