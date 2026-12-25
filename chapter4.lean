@@ -57,8 +57,6 @@ example : α → ((∀ _ : α, r) ↔ r) :=
     )
   )
 
-#check absurd
-
 example : (∀ x, p x ∨ r) ↔ (∀ x, p x) ∨ r := Iff.intro
   (λ xpr : ∀ x, p x ∨ r => Classical.byCases
     (λ (hr : r) => Or.intro_right (∀ x, p x) hr
@@ -79,10 +77,16 @@ example : (∀ x, p x ∨ r) ↔ (∀ x, p x) ∨ r := Iff.intro
     )
   )
 
-
-
-example : (∀ x, r → p x) ↔ (r → ∀ x, p x) := sorry
-
+example : (∀ x, r → p x) ↔ (r → ∀ x, p x) := Iff.intro
+  (λ xrpx : ∀ x, r → p x =>
+    (λ hr : r =>
+      (λ hx => xrpx hx hr)
+    )
+  )
+  (λ rxpx : r → ∀ x, p x =>
+    (λ hx (hr : r) => rxpx hr hx
+    )
+  )
 
 end
 -- ======================================
