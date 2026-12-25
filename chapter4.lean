@@ -30,8 +30,6 @@ example : (∀ x, p x → q x) → (∀ x, p x) → (∀ x, q x) :=
     )
   )
 
-#check Or.intro_left
-
 example : (∀ x, p x) ∨ (∀ x, q x) → ∀ x, p x ∨ q x :=
   (λ (xor : (∀ x, p x) ∨ (∀ x, q x)) =>
     (λ hx => Or.elim xor
@@ -48,6 +46,20 @@ end
 -- ~~~~~~~~~~~~~~~
 section
 
+variable (α : Type) (p q : α → Prop)
+variable (r : Prop)
+
+example : α → ((∀ x : α, r) ↔ r) :=
+  (λ a => Iff.intro
+    (λ xar : ∀ x : α, r => xar a
+    )
+    (λ hr : r => (λ (x : α) => hr)
+    )
+  )
+
+
+example : (∀ x, p x ∨ r) ↔ (∀ x, p x) ∨ r := sorry
+example : (∀ x, r → p x) ↔ (r → ∀ x, p x) := sorry
 
 
 end
