@@ -24,7 +24,13 @@ example : (∀ x, p x ∧ q x) ↔ (∀ x, p x) ∧ (∀ x, q x) := Iff.intro
     )
   )
 
-example : (∀ x, p x → q x) → (∀ x, p x) → (∀ x, q x) := sorry
+example : (∀ x, p x → q x) → (∀ x, p x) → (∀ x, q x) :=
+  (λ (h1 : ∀ x, p x → q x) (h2 : ∀ x, p x) =>
+    (λ x => (h1 x) (h2 x)
+    )
+  )
+
+
 example : (∀ x, p x) ∨ (∀ x, q x) → ∀ x, p x ∨ q x := sorry
 
 end
