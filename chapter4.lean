@@ -30,8 +30,17 @@ example : (∀ x, p x → q x) → (∀ x, p x) → (∀ x, q x) :=
     )
   )
 
+#check Or.intro_left
 
-example : (∀ x, p x) ∨ (∀ x, q x) → ∀ x, p x ∨ q x := sorry
+example : (∀ x, p x) ∨ (∀ x, q x) → ∀ x, p x ∨ q x :=
+  (λ (xor : (∀ x, p x) ∨ (∀ x, q x)) =>
+    (λ hx => Or.elim xor
+      (λ (xpx : ∀ x, p x) => Or.intro_left (q hx) (xpx hx)
+      )
+      (λ (xqx : ∀ x, q x) => Or.intro_right (p hx) (xqx hx)
+      )
+    )
+  )
 
 end
 -- ======================================
