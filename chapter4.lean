@@ -49,16 +49,38 @@ section
 variable (α : Type) (p q : α → Prop)
 variable (r : Prop)
 
-example : α → ((∀ x : α, r) ↔ r) :=
+example : α → ((∀ _ : α, r) ↔ r) :=
   (λ a => Iff.intro
-    (λ xar : ∀ x : α, r => xar a
+    (λ xar : ∀ _ : α, r => xar a
     )
-    (λ hr : r => (λ (x : α) => hr)
+    (λ hr : r => (λ (_ : α) => hr)
+    )
+  )
+
+#check absurd
+
+example : (∀ x, p x ∨ r) ↔ (∀ x, p x) ∨ r := Iff.intro
+  (λ xpr : ∀ x, p x ∨ r => Classical.byCases
+    (λ (hr : r) => Or.intro_right (∀ x, p x) hr
+    )
+    (λ (hnr : ¬ r) => Or.intro_left r
+      (λ hx => Or.elim (xpr hx)
+        (λ hpx : p hx => hpx
+        )
+        (λ hr : r => absurd hr hnr
+        )
+      )
+    )
+  )
+  (λ xpr : (∀ x, p x) ∨ r =>
+    (λ hx => Or.elim xpr
+      (λ xpx : ∀ x, p x => Or.intro_left r (xpx hx))
+      (λ hr : r => Or.intro_right (p hx) hr)
     )
   )
 
 
-example : (∀ x, p x ∨ r) ↔ (∀ x, p x) ∨ r := sorry
+
 example : (∀ x, r → p x) ↔ (r → ∀ x, p x) := sorry
 
 
