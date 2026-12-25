@@ -1,5 +1,38 @@
 
 
+
+
+-- ======================================
+-- Problem 1
+-- ~~~~~~~~~~~~~~~
+section
+
+variable (α : Type) (p q : α → Prop)
+
+example : (∀ x, p x ∧ q x) ↔ (∀ x, p x) ∧ (∀ x, q x) := Iff.intro
+  (λ h1 : ∀ x, p x ∧ q x => And.intro
+    (λ hx => And.elim (λ px _ => px) (h1 hx)
+    )
+    (λ hx => And.elim (λ _ qx => qx) (h1 hx)
+    )
+  )
+  (λ h1 : (∀ x, p x) ∧ (∀ x, q x) =>
+    (λ hx => And.elim
+      (λ xpx xqx =>
+        And.intro (xpx hx) (xqx hx)
+      ) h1
+    )
+  )
+
+example : (∀ x, p x → q x) → (∀ x, p x) → (∀ x, q x) := sorry
+example : (∀ x, p x) ∨ (∀ x, q x) → ∀ x, p x ∨ q x := sorry
+
+end
+-- ======================================
+-- Problem 5
+-- ~~~~~~~~~~~~~~~
+section
+
 open Classical
 
 variable (α : Type) (p q : α → Prop)
@@ -161,4 +194,7 @@ example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) := Iff.intro
       )
     )
   )
+
+end
+-- ======================================
 
