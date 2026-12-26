@@ -123,7 +123,8 @@ def even (n : Nat) : Prop := ∃ (k : Nat), n = 2*k
 def prime (n : Nat) : Prop :=
   ¬ ∃ (k : Nat), k>1 ∧ k<n ∧ (∃ (l : Nat), n = k*l)
 
-def infinitely_many_primes : Prop := sorry
+def infinitely_many_primes : Prop :=
+  ∀ (n : Nat), (∃ (m : Nat), m > n ∧ prime m)
 
 def Fermat_prime (n : Nat) : Prop := sorry
 
