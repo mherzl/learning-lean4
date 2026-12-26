@@ -121,7 +121,7 @@ section
 def even (n : Nat) : Prop := ∃ (k : Nat), n = 2*k
 
 def prime (n : Nat) : Prop :=
-  ¬ ∃ (k : Nat), k>1 ∧ k<n ∧ (∃ (l : Nat), n = k*l)
+  n > 1 ∧ ¬ ∃ (k : Nat), k>1 ∧ k<n ∧ (∃ (l : Nat), n = k*l)
 
 def infinitely_many_primes : Prop :=
   ∀ (n : Nat), (∃ (m : Nat), m > n ∧ prime m)
@@ -133,14 +133,14 @@ def infinitely_many_Fermat_primes : Prop :=
   ∀ (n : Nat), (∃ (m : Nat), m > n ∧ Fermat_prime m)
 
 def goldbach_conjecture : Prop :=
-  ∀ (n : Nat), n ≥ 4 → ∃ (p q : Nat), prime p ∧ prime q ∧ n = p + q
+  ∀ (n : Nat), even n ∧ n ≥ 4 → ∃ (p q : Nat), prime p ∧ prime q ∧ n = p + q
 
 def Goldbach's_weak_conjecture : Prop :=
   ∀ (n : Nat), ¬ (even n) ∧ n > 5 →
     ∃ (p q r : Nat), prime p ∧ prime q ∧ prime r ∧ n = p + q + r
 
 def Fermat's_last_theorem : Prop :=
-  ¬ ∃ (n x y z : Nat), n > 2 → x ≠ 0 → y ≠ 0 → z ≠ 0 → x^n + y^n = z^n
+  ¬ ∃ (n x y z : Nat), n > 2 ∧ x ≠ 0 ∧ y ≠ 0 ∧ z ≠ 0 ∧ x^n + y^n = z^n
 
 end
 -- ======================================
