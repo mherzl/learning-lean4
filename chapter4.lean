@@ -112,15 +112,27 @@ example (h : ∀ x : men, shaves barber x ↔ ¬ shaves x x) : False :=
          )
   Iff.elim f hb
 
-#check Iff.elim
-#check absurd
-
 end
 -- ======================================
 -- Problem 4
 -- ~~~~~~~~~~~~~~~
 section
 
+def even (n : Nat) : Prop := ∃ (k : Nat), n = 2*k
+
+def prime (n : Nat) : Prop := sorry
+
+def infinitely_many_primes : Prop := sorry
+
+def Fermat_prime (n : Nat) : Prop := sorry
+
+def infinitely_many_Fermat_primes : Prop := sorry
+
+def goldbach_conjecture : Prop := sorry
+
+def Goldbach's_weak_conjecture : Prop := sorry
+
+def Fermat's_last_theorem : Prop := sorry
 
 
 end
