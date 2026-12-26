@@ -139,8 +139,8 @@ def Goldbach's_weak_conjecture : Prop :=
   ∀ (n : Nat), ¬ (even n) ∧ n > 5 →
     ∃ (p q r : Nat), prime p ∧ prime q ∧ prime r ∧ n = p + q + r
 
-def Fermat's_last_theorem : Prop := sorry
-
+def Fermat's_last_theorem : Prop :=
+  ¬ ∃ (n x y z : Nat), n > 2 → x ≠ 0 → y ≠ 0 → z ≠ 0 → x^n + y^n = z^n
 
 end
 -- ======================================
