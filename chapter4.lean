@@ -126,7 +126,8 @@ def prime (n : Nat) : Prop :=
 def infinitely_many_primes : Prop :=
   ∀ (n : Nat), (∃ (m : Nat), m > n ∧ prime m)
 
-def Fermat_prime (n : Nat) : Prop := sorry
+def Fermat_prime (n : Nat) : Prop :=
+  ∃ (m : Nat), n = 2 ^ (2 ^ m) + 1
 
 def infinitely_many_Fermat_primes : Prop := sorry
 
