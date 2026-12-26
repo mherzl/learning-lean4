@@ -129,7 +129,8 @@ def infinitely_many_primes : Prop :=
 def Fermat_prime (n : Nat) : Prop :=
   ∃ (m : Nat), n = 2 ^ (2 ^ m) + 1
 
-def infinitely_many_Fermat_primes : Prop := sorry
+def infinitely_many_Fermat_primes : Prop :=
+  ∀ (n : Nat), (∃ (m : Nat), m > n ∧ Fermat_prime m)
 
 def goldbach_conjecture : Prop := sorry
 
