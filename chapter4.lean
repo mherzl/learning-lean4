@@ -133,9 +133,11 @@ def infinitely_many_Fermat_primes : Prop :=
   ∀ (n : Nat), (∃ (m : Nat), m > n ∧ Fermat_prime m)
 
 def goldbach_conjecture : Prop :=
-  ∀ (n : Nat), (n ≥ 4 → ∃ (p q : Nat), prime p ∧ prime q ∧ n = p + q)
+  ∀ (n : Nat), n ≥ 4 → ∃ (p q : Nat), prime p ∧ prime q ∧ n = p + q
 
-def Goldbach's_weak_conjecture : Prop := sorry
+def Goldbach's_weak_conjecture : Prop :=
+  ∀ (n : Nat), ¬ (even n) ∧ n > 5 →
+    ∃ (p q r : Nat), prime p ∧ prime q ∧ prime r ∧ n = p + q + r
 
 def Fermat's_last_theorem : Prop := sorry
 
