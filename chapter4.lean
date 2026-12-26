@@ -94,7 +94,26 @@ end
 -- ~~~~~~~~~~~~~~~
 section
 
+variable (men : Type) (barber : men)
+variable (shaves : men → men → Prop)
 
+example (h : ∀ x : men, shaves barber x ↔ ¬ shaves x x) : False :=
+  have hb : shaves barber barber ↔ ¬ shaves barber barber := h barber
+  have f : (shaves barber barber → ¬ shaves barber barber)
+         → (¬ shaves barber barber → shaves barber barber)
+         → False :=
+         (λ (ab : shaves barber barber → ¬ shaves barber barber)
+            (ba : ¬ shaves barber barber → shaves barber barber) =>
+           have ns : ¬ shaves barber barber :=
+             (λ (hs : shaves barber barber) => (ab hs) hs
+             )
+           have s : shaves barber barber := ba ns
+           ns s
+         )
+  Iff.elim f hb
+
+#check Iff.elim
+#check absurd
 
 end
 -- ======================================
